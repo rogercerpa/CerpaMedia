@@ -18,10 +18,14 @@
 }
 
 @layer utilities {
+  /* Visible by default (fail-open). Hidden only after JS arms the observer. */
   .reveal {
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+
+  .reveal[data-reveal="pending"]:not(.reveal-visible) {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 500ms ease-out, transform 500ms ease-out;
   }
 
   .reveal-visible {
@@ -30,9 +34,12 @@
   }
 
   .reveal-stagger-container > * {
+    transition: opacity 450ms ease-out, transform 450ms ease-out;
+  }
+
+  .reveal-stagger-container[data-reveal="pending"] > *:not(.reveal-visible) {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 450ms ease-out, transform 450ms ease-out;
   }
 
   .reveal-stagger-container > *.reveal-visible {
@@ -42,11 +49,14 @@
 
   @media (prefers-reduced-motion: reduce) {
     .reveal,
-    .reveal-stagger-container > * {
-      transition: opacity 0ms;
+    .reveal[data-reveal="pending"],
+    .reveal-stagger-container > *,
+    .reveal-stagger-container[data-reveal="pending"] > * {
+      opacity: 1 !important;
+      transition: none;
       transform: none !important;
     }
-    
+
     .reveal-visible,
     .reveal-stagger-container > *.reveal-visible {
       opacity: 1;
