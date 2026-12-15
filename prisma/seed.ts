@@ -1,7 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
+import { HOME_FAQS } from "../src/lib/home-faq";
 import { DEFAULT_HERO_PAIRS } from "../src/lib/hero-content";
+import { LAUNCH_SERVICE_CARD_SETUP } from "../src/lib/launch-copy";
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -223,8 +225,8 @@ async function main() {
       slug: "ai-teammate-launch",
       title: "AI Teammate Launch",
       shortDesc: "Two AI teammates set up and saving you hours every week",
-      longDesc: "Two AI teammates set up and saving you hours every week. We pick the right platform (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), launch 2 teammates from a starter menu, and set approval rules so nothing sends, spends, or deletes without your OK.",
-      description: "We pick the right platform (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), launch 2 teammates from a starter menu, and set approval rules so nothing sends, spends, or deletes without your OK. You own the tool accounts and pay vendors directly. If your first teammate isn't saving at least 3 hours a week, we keep fixing it free (60-day window from the launch session).",
+      longDesc: `Two AI teammates set up and saving you hours every week. ${LAUNCH_SERVICE_CARD_SETUP}`,
+      description: LAUNCH_SERVICE_CARD_SETUP,
       features: [],
       outcome: "Two AI teammates working in 14 days",
       priceLabel: "$799 founding price · Regular $1,199",
@@ -392,8 +394,22 @@ AI automation isn't about replacing your team — it's about freeing them from t
 
   console.log("✓ Created/updated home page site content");
 
-  // Note: FAQ and Testimonials are empty by default (per requirements)
-  // No seed data for these - admin must add them manually
+  const existingFaqCount = await prisma.faqItem.count({
+    where: { deletedAt: null },
+  });
+  if (existingFaqCount === 0) {
+    await prisma.faqItem.createMany({
+      data: HOME_FAQS.map((faq) => ({
+        question: faq.question,
+        answer: faq.answer,
+        sortOrder: faq.sortOrder,
+        published: true,
+      })),
+    });
+    console.log(`✓ Created ${HOME_FAQS.length} homepage FAQs`);
+  } else {
+    console.log("✓ Homepage FAQs already present — left unchanged");
+  }
 
   console.log("\n✅ Seeding completed!");
 }

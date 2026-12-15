@@ -246,7 +246,7 @@ export const fallbackServices: ServiceCard[] = [
 export const fallbackFeaturedService: ServiceCard = {
   slug: "ai-teammate-launch",
   title: "Two AI teammates set up and saving you hours every week",
-  description: "We pick the right platform (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), launch 2 teammates from a starter menu, and set approval rules so nothing sends, spends, or deletes without your OK.",
+  description: "Roger sets it up with his AI team helping: he picks the right platform (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), launches 2 teammates from a starter menu, and sets approval rules so nothing sends, spends, or deletes without your OK.",
   features: [],
   priceLabel: "$799 founding price for the first 5 clients · Regular $1,199",
   badgeText: "First 5 clients · Founding rate",

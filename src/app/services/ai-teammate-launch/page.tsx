@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getSeoMeta } from "@/lib/seo";
 import { isSharedSeoTitle, pageSocialMetadata, ROUTE_SEO } from "@/lib/seo-copy";
 import { getLaunchOffer } from "@/lib/get-launch-offer";
+import { LAUNCH_GUARANTEE_LINE } from "@/lib/launch-copy";
 import {
   launchBadge,
   launchBottomHeading,
@@ -69,7 +70,7 @@ export default async function AITeammateLaunchPage() {
                 Best fit: owner-led teams where a few people handle the repetitive work, ready to hand that work to AI — without DIY guesswork or wasted tool subscriptions.
               </p>
               <p className="text-[15px] text-text-muted mb-12 max-w-2xl mx-auto leading-relaxed">
-                You own the tool accounts and pay vendors directly. We pick the right platform, launch 2 teammates from a starter menu, set approval rules, and guarantee free fixes if your first teammate isn't saving at least 3 hours a week (60-day window).
+                You own the tool accounts and pay vendors directly. Roger sets it up with his AI team helping: he picks the right platform, launches 2 teammates from a starter menu, and sets approval rules. {LAUNCH_GUARANTEE_LINE}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a
@@ -222,7 +223,7 @@ export default async function AITeammateLaunchPage() {
                 <div>
                   <h3 className="text-lg font-medium mb-2 text-text">15-minute intake form</h3>
                   <p className="text-[15px] text-text-muted leading-relaxed">
-                    Tell us which jobs you want automated, what tools you already use, and what approvals you need. Takes 15 minutes. The form is sent after full payment is received.
+                    Tell Roger which jobs you want automated, what tools you already use, and what approvals you need. Takes 15 minutes. The form is sent after full payment is received.
                   </p>
                 </div>
               </div>
@@ -242,7 +243,7 @@ export default async function AITeammateLaunchPage() {
                     <strong className="text-text">Option B:</strong> Two 1-hour virtual sessions (Zoom or Microsoft Teams)
                   </p>
                   <p className="text-[15px] text-text-muted leading-relaxed mt-2">
-                    We pick the right tool (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), set up your 2 teammates, configure approval rules, and test live. Extra in-person visits after launch are billed at $125/hr including drive time.
+                    Roger sets it up with his AI team helping: he picks the right tool (Grok Bot, OpenAI Dots, Meta Muse, or Claude Cowork), sets up your 2 teammates, configures approval rules, and tests live. Extra in-person visits after launch are billed at $125/hr including drive time.
                   </p>
                 </div>
               </div>
@@ -256,7 +257,7 @@ export default async function AITeammateLaunchPage() {
                 <div>
                   <h3 className="text-lg font-medium mb-2 text-text">Day-14 check-in with scorecard</h3>
                   <p className="text-[15px] text-text-muted leading-relaxed">
-                    Two weeks after the launch session, we review the scorecard: hours saved (measured as tasks completed × minutes saved per task), tasks completed, friction points. If you're not saving at least 3 hours a week, we keep fixing for free. The 60-day guarantee window starts at the launch session. Each fix is completed within 5 business days.
+                    Two weeks after the launch session, Roger reviews the scorecard with you: hours saved (measured as tasks completed × minutes saved per task), tasks completed, friction points. {LAUNCH_GUARANTEE_LINE}
                   </p>
                 </div>
               </div>
@@ -280,7 +281,7 @@ export default async function AITeammateLaunchPage() {
               <div className="border border-border p-8 hover:border-text-muted transition-all duration-300">
                 <h3 className="text-xl font-medium mb-2 text-text">The right tool picked for you</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  We evaluate Grok Bot, OpenAI Dots, Meta Muse, and Claude Cowork against your workflow, then set up the winner. You're not guessing.
+                  Roger, with his AI team helping, evaluates Grok Bot, OpenAI Dots, Meta Muse, and Claude Cowork against your workflow, then sets up the winner. You're not guessing.
                 </p>
               </div>
 
@@ -332,28 +333,31 @@ export default async function AITeammateLaunchPage() {
                   The guarantee
                 </h2>
                 <p className="text-xl font-medium text-text mb-4">
-                  Free fixes until your first teammate saves at least 3 hours a week
+                  {LAUNCH_GUARANTEE_LINE}
                 </p>
               </div>
 
               <div className="space-y-4 mb-8">
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  If you're not saving at least 3 hours per week with your first teammate by day 14, we keep tuning and fixing remotely until you hit that bar — no additional charge. Hours saved are measured as tasks completed × minutes saved per task, shown on your day-14 scorecard.
+                  <strong className="text-text">Time window:</strong> from your launch session through day 30 (scorecard at day 14). After the cap or window, further work is quoted separately, or you can move to the optional Teammate Care plan.
                 </p>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  <strong className="text-text">What's covered:</strong> adjustments to your 2 launched teammates, remote troubleshooting, and re-training the AI on your processes. Each fix is completed within 5 business days.
+                  <strong className="text-text">Cap:</strong> 3 fix sessions, up to 1 hour each, done remotely.
                 </p>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  <strong className="text-text">Time window:</strong> 60 days from the launch session. After that, ongoing support moves to the optional Teammate Care plan.
+                  <strong className="text-text">What&apos;s covered:</strong> getting your first teammate doing the job it was set up for (the agreed workflow, written down at your launch session) at the 3-hours-a-week bar. Hours saved are measured as tasks completed × minutes saved per task, shown on your day-14 scorecard. Each fix is completed within 5 business days of your report.
                 </p>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  <strong className="text-text">You must:</strong> keep your tool account paid and active, and use the teammate at least once per business day during the 60-day window.
+                  <strong className="text-text">Not covered:</strong> new features or scope changes; client-side delays or missed usage requirements; third-party outages; vendor price changes, API or subscription costs (you pay vendors directly).
+                </p>
+                <p className="text-[15px] text-text-muted leading-relaxed">
+                  <strong className="text-text">You must:</strong> keep your tool account paid and active, and use the teammate at least once per business day through day 30.
                 </p>
               </div>
 
               <div className="border-t border-border pt-6">
                 <p className="text-[13px] text-text-muted leading-relaxed">
-                  <strong className="text-text">No refunds.</strong> The {offer.status === "regular" ? `${offer.priceDisplay} fee` : `${offer.priceDisplay} founding rate`} is for setup, configuration, and the 60-day guarantee period. If you decide AI isn't for your business, you keep the accounts and the setup — but the fee isn't refundable.
+                  <strong className="text-text">No refunds.</strong> The {offer.status === "regular" ? `${offer.priceDisplay} fee` : `${offer.priceDisplay} founding rate`} is for setup, configuration, and the guarantee period through day 30. If you decide AI isn&apos;t for your business, you keep the accounts and the setup — but the fee isn&apos;t refundable.
                 </p>
               </div>
             </div>
@@ -396,7 +400,7 @@ export default async function AITeammateLaunchPage() {
               <div className="border border-border p-8 hover:border-text-muted transition-all duration-300">
                 <h3 className="text-xl font-medium mb-2 text-text">Updates when the tools change</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  When Grok, Dots, Muse, or Claude Cowork ships a breaking update, we handle the migration — we update your setup so your teammates keep working
+                  When Grok, Dots, Muse, or Claude Cowork ships a breaking update, Roger handles the migration with his AI team helping and updates your setup so your teammates keep working
                 </p>
               </div>
 
@@ -439,21 +443,21 @@ export default async function AITeammateLaunchPage() {
               <div className="border border-border p-8 bg-bg">
                 <h3 className="text-lg font-medium mb-3 text-text">Who owns the tool accounts?</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  You do. Accounts are created in your name (or your business name). You pay the platform vendor directly — xAI (Grok), OpenAI, Meta, or Anthropic. CerpaMedia is added as a collaborator to configure and maintain your teammates. If you ever stop working with us, you keep full access.
+                  You do. Accounts are created in your name (or your business name). You pay the platform vendor directly — xAI (Grok), OpenAI, Meta, or Anthropic. CerpaMedia is added as a collaborator, and Roger configures and maintains your teammates with his AI team helping. If you ever stop working with CerpaMedia, you keep full access.
                 </p>
               </div>
 
               <div className="border border-border p-8 bg-bg">
                 <h3 className="text-lg font-medium mb-3 text-text">What do the AI tools cost me?</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  You pay the platform vendor directly for your subscription. Most require a paid plan — for example, Claude Cowork is included with paid Claude plans (Pro, Max, Team, or Enterprise), not the free plan. During our intake and setup, we'll help you pick the right tier for your workload so you're not overpaying.
+                  You pay the platform vendor directly for your subscription. Most require a paid plan — for example, Claude Cowork is included with paid Claude plans (Pro, Max, Team, or Enterprise), not the free plan. During intake and setup, Roger helps you pick the right tier for your workload so you're not overpaying.
                 </p>
               </div>
 
               <div className="border border-border p-8 bg-bg">
                 <h3 className="text-lg font-medium mb-3 text-text">What if my plan doesn't have a collaborator seat?</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  If your plan is single-seat with no collaborator access, we set it up on your device while you're signed in. We never ask for your passwords. After setup, you have full control and can use your teammates from any device where you're logged in.
+                  If your plan is single-seat with no collaborator access, Roger sets it up on your device while you're signed in. He never asks for your passwords. After setup, you have full control and can use your teammates from any device where you're logged in.
                 </p>
               </div>
 
@@ -467,7 +471,7 @@ export default async function AITeammateLaunchPage() {
               <div className="border border-border p-8 bg-bg">
                 <h3 className="text-lg font-medium mb-3 text-text">What if it doesn't save me 3 hours a week?</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  We keep fixing remotely — no extra charge — until your first teammate hits that bar. The 60-day guarantee window starts at the launch session. After 60 days, ongoing support moves to the optional Teammate Care plan ($149/month). No refunds, but you keep the setup and accounts.
+                  {LAUNCH_GUARANTEE_LINE} After the cap or window, ongoing support moves to the optional Teammate Care plan ($149/month). You keep the setup and accounts.
                 </p>
               </div>
 
@@ -481,7 +485,7 @@ export default async function AITeammateLaunchPage() {
               <div className="border border-border p-8 bg-bg">
                 <h3 className="text-lg font-medium mb-3 text-text">How do you pick which tool to use?</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  During the intake form and setup session, we ask what tools you already use, what approvals you need, and what jobs you want automated. Then we evaluate Grok Bot, OpenAI Dots, Meta Muse, and Claude Cowork for integration ease, cost, and fit. You're not locked into one platform just because it's trendy.
+                  During the intake form and setup session, Roger asks what tools you already use, what approvals you need, and what jobs you want automated. Then he evaluates Grok Bot, OpenAI Dots, Meta Muse, and Claude Cowork for integration ease, cost, and fit, with his AI team helping. You're not locked into one platform just because it's trendy.
                 </p>
               </div>
 
@@ -517,7 +521,7 @@ export default async function AITeammateLaunchPage() {
               </p>
             ) : null}
             <p className="text-[15px] text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-              After checkout, Roger emails you within 1 business day to send the intake form and schedule your setup session. You own the accounts, we set up the teammates, and if your first teammate isn't saving at least 3 hours a week, we keep fixing it free (60-day window).
+              After checkout, Roger emails you within 1 business day to send the intake form and schedule your setup session. You own the accounts, Roger sets up the teammates with his AI team helping. {LAUNCH_GUARANTEE_LINE}
             </p>
             <div className="flex flex-col gap-4 items-center">
               <StrategyCallLink

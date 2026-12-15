@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { HOME_FAQS } from "./home-faq";
 import { resolveHeroContent, type HeroContent } from "./hero-content";
 
 export type { HeroContent, HeroPair } from "./hero-content";
@@ -103,10 +104,10 @@ export async function getPublishedFaqs(): Promise<FaqItem[]> {
       },
     });
 
-    return faqs;
+    return faqs.length > 0 ? faqs : HOME_FAQS;
   } catch (error) {
     console.error("Failed to fetch FAQs from DB:", error);
-    return [];
+    return HOME_FAQS;
   }
 }
 
