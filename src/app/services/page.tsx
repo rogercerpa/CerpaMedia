@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { StrategyCallLink } from "@/components/StrategyCallLink";
+import { LAUNCH_GUARANTEE_LINE, publicLaunchServiceDescription } from "@/lib/launch-copy";
 import { getPublishedServices, getServiceBySlug, fallbackServices, fallbackFeaturedService } from "@/lib/services";
 import { publicPageMetadata } from "@/lib/seo";
 import { STRATEGY_CALL_BUTTON_LABEL, STRATEGY_CALL_LEAD } from "@/lib/insight-strategy-call";
@@ -59,10 +60,10 @@ export default async function ServicesPage() {
                   {featured.title}
                 </h2>
                 <p className="text-[15px] text-text-muted leading-relaxed mb-4">
-                  {featured.description}
+                  {publicLaunchServiceDescription(featured.description)}
                 </p>
                 <p className="text-[13px] text-text-muted leading-relaxed mb-6">
-                  You own the tool accounts and pay vendors directly. If your first teammate isn't saving at least 3 hours a week, we keep fixing it free (60-day window from the launch session). No refunds.
+                  You own the tool accounts and pay vendors directly. {LAUNCH_GUARANTEE_LINE}
                 </p>
                 <Link
                   href={featured.ctaUrl}

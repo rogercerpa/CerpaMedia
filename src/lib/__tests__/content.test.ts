@@ -7,6 +7,7 @@ import {
   getPublishedTestimonials,
 } from '@/lib/content';
 import { DEFAULT_HERO_PAIRS } from '@/lib/hero-content';
+import { HOME_FAQS } from '@/lib/home-faq';
 
 vi.mock('@/lib/prisma', () => ({
   prisma: {
@@ -202,12 +203,21 @@ describe('Content Queries', () => {
       });
     });
 
-    it('should return empty array on error', async () => {
+    it('should return the approved homepage FAQs on error', async () => {
       vi.mocked(prisma.faqItem.findMany).mockRejectedValue(new Error('DB error'));
 
       const result = await getPublishedFaqs();
 
-      expect(result).toEqual([]);
+      expect(result).toHaveLength(HOME_FAQS.length);
+      expect(result[0].question).toBe(HOME_FAQS[0].question);
+    });
+
+    it('should return the approved homepage FAQs when none are published', async () => {
+      vi.mocked(prisma.faqItem.findMany).mockResolvedValue([]);
+
+      const result = await getPublishedFaqs();
+
+      expect(result).toEqual(HOME_FAQS);
     });
   });
 

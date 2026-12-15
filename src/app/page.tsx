@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroRotator } from "@/components/HeroRotator";
+import { HomeFaq } from "@/components/HomeFaq";
 import { Reveal } from "@/components/Reveal";
 import { StrategyCallLink } from "@/components/StrategyCallLink";
 import { getHeroContent, getHowItWorksContent, getPublishedFaqs, getPublishedTestimonials } from "@/lib/content";
@@ -269,32 +270,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {faqs.length > 0 && (
-        <section className="py-24 md:py-32 bg-bg-subtle border-y border-border">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Reveal delay={100}>
-              <h2 className="text-4xl md:text-5xl font-semibold text-text mb-12 tracking-tight text-center">
-                Frequently Asked Questions
-              </h2>
-            </Reveal>
-            <Reveal stagger staggerDelay={80}>
-              <div className="space-y-8">
-                {faqs.map((faq) => (
-                  <div key={faq.id} className="border-b border-border pb-6">
-                    <h3 className="text-lg font-medium text-text mb-3">
-                      {faq.question}
-                    </h3>
-                    <p className="text-[15px] text-text-muted leading-relaxed whitespace-pre-wrap">
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
       {testimonials.length > 0 && (
         <section className="py-24 md:py-32">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -337,6 +312,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <HomeFaq faqs={faqs} />
 
       <section className="py-24 md:py-32">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
