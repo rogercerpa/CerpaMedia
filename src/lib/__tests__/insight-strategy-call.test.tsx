@@ -36,7 +36,7 @@ describe("insight strategy call box", () => {
     expect(html).toContain(">Book a call</a>");
     expect(html).toContain("Book your strategy call today.");
     expect(html).toContain("Leave with a 1-page AI teammate plan for your business");
-    expect(html).toContain("Your call fee counts toward an AI Teammate Launch");
+    expect(html).toContain("Your call fee counts toward Easy to Find, Quick to Answer or Simple to Run");
     expect(html).not.toMatch(/\$\s*\d/);
     expect(html).not.toMatch(/spots left/i);
     expect(html).not.toMatch(/small business|\bSMB\b/i);
@@ -72,14 +72,14 @@ describe("insight strategy call box", () => {
 
     const saved = validateInsightStrategyCallCopy({
       headline: "Leave with a 1-page AI teammate plan for your business",
-      creditLine: "Your call fee counts toward an AI Teammate Launch.",
+      creditLine: "Your call fee counts toward Easy to Find, Quick to Answer or Simple to Run.",
       buttonLabel: "Pay $99",
     });
     expect(saved).toEqual({
       ok: true,
       value: {
         ...DEFAULT_INSIGHT_STRATEGY_CALL,
-        creditLine: "Your call fee counts toward an AI Teammate Launch.",
+        creditLine: "Your call fee counts toward Easy to Find, Quick to Answer or Simple to Run.",
       },
     });
   });

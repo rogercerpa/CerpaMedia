@@ -8,12 +8,14 @@ const PUBLIC_PAGES = [
   { path: "/", label: "Home" },
   { path: "/services", label: "Services" },
   { path: "/consult", label: "Consult / Strategy Call" },
-  { path: "/services/ai-teammate-launch", label: "AI Teammate Launch" },
+  { path: "/services/easy-to-find", label: "Easy to Find" },
+  { path: "/services/quick-to-answer", label: "Quick to Answer" },
+  { path: "/services/ai-teammate-launch", label: "Simple to Run" },
   { path: "/insights", label: "Insights (index)" },
   { path: "/contact", label: "Contact" },
   { path: "/privacy", label: "Privacy Policy" },
-  { path: "/terms", label: "Terms of Service" },
   { path: "/strategy-call-policy", label: "Strategy Call Policy" },
+  { path: "/terms", label: "Terms of Service" },
 ];
 
 export default async function SeoPage() {

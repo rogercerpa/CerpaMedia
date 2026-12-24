@@ -10,7 +10,7 @@ export const MOBILE_TABS = [
     id: "launch",
     label: "Launch",
     href: "/services/ai-teammate-launch",
-    accessibleName: "AI Teammate Launch",
+    accessibleName: "Simple to Run",
   },
   { id: "insights", label: "Insights", href: "/insights" },
 ] as const;

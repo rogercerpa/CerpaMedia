@@ -1,11 +1,13 @@
 import { prisma } from "./prisma";
 import { HOME_FAQS } from "./home-faq";
-import { resolveHeroContent, type HeroContent } from "./hero-content";
+import { overlayProposedHero, resolveHeroContent, type HeroContent } from "./hero-content";
+import { isPreviewDeployment } from "./offers";
 
 export type { HeroContent, HeroPair } from "./hero-content";
 export {
   DEFAULT_HERO_PAIRS,
   LEGACY_HERO_HEADLINE,
+  overlayProposedHero,
   resolveHeroContent,
 } from "./hero-content";
 
@@ -51,6 +53,12 @@ const fallbackHowItWorks: HowItWorksContent = {
   ],
 };
 
+function presentHero(hero: HeroContent): HeroContent {
+  // Vercel preview may read the live CMS. Overlay the proposed hero so the
+  // reviewer can see it. Production is unchanged: no write, no overlay.
+  return isPreviewDeployment() ? overlayProposedHero(hero) : hero;
+}
+
 export async function getHeroContent(): Promise<HeroContent> {
   try {
     const content = await prisma.siteContent.findUnique({
@@ -58,13 +66,13 @@ export async function getHeroContent(): Promise<HeroContent> {
     });
 
     if (!content) {
-      return resolveHeroContent(null);
+      return presentHero(resolveHeroContent(null));
     }
 
-    return resolveHeroContent(content.value);
+    return presentHero(resolveHeroContent(content.value));
   } catch (error) {
     console.error("Failed to fetch hero content from DB:", error);
-    return resolveHeroContent(null);
+    return presentHero(resolveHeroContent(null));
   }
 }
 

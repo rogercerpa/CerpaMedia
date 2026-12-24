@@ -2,9 +2,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { HeroRotator } from "@/components/HeroRotator";
 import { DEFAULT_HERO_PAIRS } from "@/lib/hero-content";
+import { HOME_HEADLINE, HOME_SUPPORTING_LINE } from "@/lib/offers";
 
 describe("HeroRotator server HTML", () => {
-  it("renders pair 1 as the only h1 and keeps the other lines in the page", () => {
+  it("renders pair 1 as the only h1", () => {
     const html = renderToStaticMarkup(
       <HeroRotator pairs={DEFAULT_HERO_PAIRS.map((pair) => ({ ...pair }))}>
         <a href="/consult">Book a call</a>
@@ -12,15 +13,15 @@ describe("HeroRotator server HTML", () => {
     );
 
     expect(html.match(/<h1\b/g)).toHaveLength(1);
-    expect(html).toContain("From idea to working system in days, not months.");
-    expect(html).toContain("Reach further, faster.");
+    expect(html).toContain(HOME_HEADLINE);
+    expect(html).toContain(HOME_SUPPORTING_LINE);
     expect(html).toContain('aria-live="off"');
-    expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain('<strong class="text-text">you own the accounts and code.</strong>');
     expect(html).toContain('<a href="/consult">Book a call</a>');
+    expect(html).not.toContain("From idea to working system");
+    expect(html).not.toContain("The AI era is here");
 
     const firstSlide = html.slice(0, html.indexOf("</h1>"));
-    expect(firstSlide).toContain("From idea to working system in days, not months.");
+    expect(firstSlide).toContain(HOME_HEADLINE);
     expect(firstSlide).toContain("opacity-100");
     expect(firstSlide).not.toContain("aria-hidden");
   });

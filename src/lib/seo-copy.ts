@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isPreviewDeployment } from "./offers";
 
 export interface SeoMetaData {
   title?: string;
@@ -18,16 +19,27 @@ export const SHARED_SEO_DESCRIPTIONS = [
   "Strategic web development, AI integration, and automation consulting for small businesses. Expert guidance to help your business operate more efficiently.",
 ] as const;
 
+/** Previous unique titles that should yield to the new code defaults. */
+export const STALE_ROUTE_TITLES = [
+  "CerpaMedia — Technology for Business Owners",
+  "AI Teammate Launch - CerpaMedia",
+] as const;
+
+export const STALE_ROUTE_DESCRIPTIONS = [
+  "Practical web apps, AI, and automation for business owners. A clear plan first, and systems you own.",
+  "Your first two AI employees working in 14 days. Founding and regular rates are on this page. You own the accounts.",
+] as const;
+
 export const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "CerpaMedia — Technology for Business Owners",
+    title: "CerpaMedia — More booked jobs. Fewer hours at your desk.",
     description:
-      "Practical web apps, AI, and automation for business owners. A clear plan first, and systems you own.",
+      "Online setup, fast follow-up and admin help for owner-led local businesses, done for you, on accounts you own.",
   },
   "/services": {
     title: "Services — CerpaMedia",
     description:
-      "Web apps, practical AI, and automation for owner-led businesses. Paid discovery first, fixed scope when you build, and you keep ownership.",
+      "Easy to Find, Quick to Answer and Simple to Run: three setups for owner-led businesses. You approve the work and keep the accounts.",
   },
   "/consult": {
     title: "Technology Strategy Call — CerpaMedia",
@@ -44,9 +56,19 @@ export const ROUTE_SEO: Record<string, { title: string; description: string }> =
     description: "Write to CerpaMedia about a project, a question, or booking a call.",
   },
   "/services/ai-teammate-launch": {
-    title: "AI Teammate Launch - CerpaMedia",
+    title: "Simple to Run — CerpaMedia",
     description:
-      "Your first two AI employees working in 14 days. Founding and regular rates are on this page. You own the accounts.",
+      "Two admin jobs off your plate in 14 days. Previously called AI Teammate Launch. You approve the work and own the accounts.",
+  },
+  "/services/easy-to-find": {
+    title: "Easy to Find — CerpaMedia",
+    description:
+      "Be easy to find nearby and easy to book. Google profile and a request-a-time page, set up for you, on accounts you own.",
+  },
+  "/services/quick-to-answer": {
+    title: "Quick to Answer — CerpaMedia",
+    description:
+      "Every new inquiry gets a drafted reply and every quote gets a follow-up, ready for your OK. You own the accounts.",
   },
   "/privacy": {
     title: "Privacy Policy - CerpaMedia",
@@ -87,12 +109,20 @@ export function conciseText(value: string, max = META_DESCRIPTION_MAX): string {
 
 export function isSharedSeoTitle(value: string | null | undefined): boolean {
   if (!value) return false;
-  return (SHARED_SEO_TITLES as readonly string[]).includes(value.trim());
+  const title = value.trim();
+  return (
+    (SHARED_SEO_TITLES as readonly string[]).includes(title) ||
+    (STALE_ROUTE_TITLES as readonly string[]).includes(title)
+  );
 }
 
 export function isSharedSeoDescription(value: string | null | undefined): boolean {
   if (!value) return false;
-  return (SHARED_SEO_DESCRIPTIONS as readonly string[]).includes(value.trim());
+  const description = value.trim();
+  return (
+    (SHARED_SEO_DESCRIPTIONS as readonly string[]).includes(description) ||
+    (STALE_ROUTE_DESCRIPTIONS as readonly string[]).includes(description)
+  );
 }
 
 /**
@@ -116,6 +146,17 @@ export function resolveRouteSeo(path: string, stored: SeoMetaData = {}): SeoMeta
 }
 
 export function publicSeoForPath(path: string, stored: SeoMetaData = {}): SeoMetaData {
+  if (isPreviewDeployment()) {
+    const proposed = ROUTE_SEO[path];
+    if (proposed) {
+      return {
+        title: proposed.title,
+        description: conciseText(proposed.description),
+        ogImageUrl: stored.ogImageUrl,
+      };
+    }
+  }
+
   const resolved = resolveRouteSeo(path, stored);
   return {
     ...resolved,
@@ -127,7 +168,7 @@ const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "CerpaMedia — technology for business owners",
+  alt: "CerpaMedia — More booked jobs. Fewer hours at your desk.",
 };
 
 export function pageSocialMetadata(input: {

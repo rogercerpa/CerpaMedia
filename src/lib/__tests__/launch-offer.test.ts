@@ -95,8 +95,8 @@ describe("resolveLaunchOffer", () => {
 
   it("replaces CMS descriptions that still advertise the founding price", () => {
     const soldOut = regularLaunchOffer(5);
-    expect(launchPageDescription(soldOut, "AI Teammate Launch. $799 founding rate for the first 5 clients.")).toContain(
-      "$1,199"
+    expect(launchPageDescription(soldOut, "AI Teammate Launch. $799 founding rate for the first 5 clients.")).not.toMatch(
+      /\$799|\$1,199/
     );
     expect(launchPageDescription(soldOut, "A custom description with no price.")).toBe(
       "A custom description with no price."

@@ -8,6 +8,7 @@ import {
   type BookingKind,
 } from "@/lib/launch-booking-shared";
 import { LAUNCH_INTAKE_CONFIRMATION } from "@/lib/launch-intake";
+import { STRATEGY_CALL_CREDIT_EXCEPTION } from "@/lib/offers";
 import { trackStrategyCallClick } from "./track-client-event";
 
 // Convert a Date to YYYY-MM-DD using its local date components (no timezone conversion)
@@ -1068,7 +1069,7 @@ export function CalendarBookingFlow({
                     <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-text hover:underline font-medium">
                       Privacy Policy
                     </a>
-                    . The $99 fee is prepaid and is not credited toward discovery or other project work, with one exception: if you purchase AI Teammate Launch within 30 days of your call, the $99 comes off. Cancel 24+ hours ahead for a full refund. Late cancellations and no-shows aren&apos;t refundable.
+                    . The $99 fee is prepaid and is not credited toward discovery or other project work, with one exception: {STRATEGY_CALL_CREDIT_EXCEPTION}. Cancel 24+ hours ahead for a full refund. Late cancellations and no-shows aren&apos;t refundable.
                   </p>
                 )}
               </div>

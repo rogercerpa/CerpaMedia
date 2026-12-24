@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import Link from "next/link";
+import { StrategyCallCreditNames } from "@/components/StrategyCallCreditNames";
 import { publicPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -78,7 +79,7 @@ export default function TermsPage() {
 
                 <h3 className="text-xl font-medium text-text mt-6 mb-3">Standalone product</h3>
                 <p className="text-text-muted leading-relaxed">
-                  The $99 fee is <strong className="text-text">not credited or applied</strong> toward discovery, a Statement of Work, or other project work, with one exception: <strong className="text-text">if you purchase <Link href="/services/ai-teammate-launch" className="text-text hover:underline">AI Teammate Launch</Link> within 30 days of your Strategy Call, the $99 is credited toward that purchase</strong>.
+                  The $99 fee is <strong className="text-text">not credited or applied</strong> toward discovery, a Statement of Work, or other project work, with one exception: <strong className="text-text">if you purchase <StrategyCallCreditNames /> within 30 days of your Strategy Call, the $99 is credited toward that purchase</strong>.
                 </p>
 
                 <h3 className="text-xl font-medium text-text mt-6 mb-3">Scheduling, cancellations, refunds, and no-shows</h3>

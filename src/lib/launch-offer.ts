@@ -132,16 +132,8 @@ export function launchHomeOfferText(offer: LaunchOffer): string {
   return `${FOUNDING_PRICE_DISPLAY} founding rate for the first 5 clients.`;
 }
 
-export function launchMetaDescription(offer: LaunchOffer): string {
-  const lead = "Your first two AI employees working in 14 days.";
-  if (offer.status === "regular") {
-    return `${lead} ${REGULAR_PRICE_DISPLAY}. ${META_TOOLS}`;
-  }
-  const spotLine = launchSpotLine(offer);
-  if (spotLine) {
-    return `${lead} ${FOUNDING_PRICE_DISPLAY} founding rate, ${spotLine.replace(/\.$/, "")}. ${META_TOOLS}`;
-  }
-  return `${lead} ${FOUNDING_PRICE_DISPLAY} founding rate for the first 5 clients. ${META_TOOLS}`;
+export function launchMetaDescription(_offer: LaunchOffer): string {
+  return `Two admin jobs off your plate in 14 days. Previously called AI Teammate Launch. ${META_TOOLS}`;
 }
 
 const STALE_OFFER_COPY = /\$799|\$1,199|founding rate|first 5 clients/i;
@@ -153,7 +145,7 @@ export function launchPageDescription(offer: LaunchOffer, cmsDescription?: strin
 }
 
 export function launchBottomHeading(offer: LaunchOffer): string {
-  if (offer.status === "regular") return "Get your AI Teammate Launch";
+  if (offer.status === "regular") return "Get Simple to Run";
   return `Claim your ${FOUNDING_PRICE_DISPLAY} founding rate`;
 }
 
