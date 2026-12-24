@@ -22,5 +22,8 @@ describe("private launch scheduling", () => {
     expect(sitemap).not.toContain("/launch");
     expect(nav).not.toContain("/launch");
     expect(footer).not.toContain("/launch");
+    expect(sitemap).toContain("/services/easy-to-find");
+    expect(sitemap).toContain("/services/quick-to-answer");
+    expect(sitemap).toContain("/services/ai-teammate-launch");
   });
 });

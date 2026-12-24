@@ -138,6 +138,7 @@ describe("branded email rendering", () => {
       "Roger Cerpa will send you the Zoom meeting link shortly before your scheduled session."
     );
     expect(email.html).toContain("3-5 key opportunities");
+    expect(email.html).toContain("Easy to Find, Quick to Answer or Simple to Run");
     expect(email.html).toContain("cerpamedia@gmail.com");
     expect(email.html).toContain("Looking forward to speaking with you!");
     expect(email.html).not.toMatch(/\$99|sms|text message/i);

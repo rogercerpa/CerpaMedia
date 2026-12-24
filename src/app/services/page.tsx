@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { OfferCards } from "@/components/OfferCards";
 import { Reveal } from "@/components/Reveal";
+import { StrategyCallCreditNames } from "@/components/StrategyCallCreditNames";
 import { StrategyCallLink } from "@/components/StrategyCallLink";
-import { LAUNCH_GUARANTEE_LINE, publicLaunchServiceDescription } from "@/lib/launch-copy";
-import { getPublishedServices, getServiceBySlug, fallbackServices, fallbackFeaturedService } from "@/lib/services";
+import { getPublishedServices, fallbackServices } from "@/lib/services";
 import { publicPageMetadata } from "@/lib/seo";
 import { STRATEGY_CALL_BUTTON_LABEL, STRATEGY_CALL_LEAD } from "@/lib/insight-strategy-call";
 import type { Metadata } from "next";
@@ -16,18 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ServicesPage() {
   // Fetch services from DB with fallback
   const dbServices = await getPublishedServices();
-  const featuredService = await getServiceBySlug("ai-teammate-launch");
   
   // Use DB services if available, otherwise fallback to hardcoded
   const services = dbServices.length > 0 
     ? dbServices.filter(s => !s.featured && s.slug !== "technology-strategy-call")
     : fallbackServices;
-  
-  const featured = featuredService || fallbackFeaturedService;
-  const featuredBadge =
-    featured.badgeText && !/\$|spots left|founding/i.test(featured.badgeText)
-      ? featured.badgeText
-      : null;
 
   return (
     <div>
@@ -48,32 +42,16 @@ export default async function ServicesPage() {
 
       <section className="py-16 md:py-20 border-t border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal delay={100}>
-            <div className="border-2 border-cta p-8 md:p-10 mb-8 bg-bg">
-              <div className="mb-6">
-                {featuredBadge && (
-                  <div className="inline-block border border-border px-3 py-1 mb-4">
-                    <span className="text-[11px] font-medium text-text uppercase tracking-wider">{featuredBadge}</span>
-                  </div>
-                )}
-                <h2 className="text-3xl md:text-4xl font-semibold text-text mb-4 tracking-tight">
-                  {featured.title}
-                </h2>
-                <p className="text-[15px] text-text-muted leading-relaxed mb-4">
-                  {publicLaunchServiceDescription(featured.description)}
-                </p>
-                <p className="text-[13px] text-text-muted leading-relaxed mb-6">
-                  You own the tool accounts and pay vendors directly. {LAUNCH_GUARANTEE_LINE}
-                </p>
-                <Link
-                  href={featured.ctaUrl}
-                  className="inline-block bg-cta text-cta-text px-8 py-3.5 text-[15px] font-medium hover:bg-cta-hover transition-all duration-200 hover:-translate-y-0.5"
-                >
-                  {featured.ctaLabel}
-                </Link>
-              </div>
+          <Reveal delay={80}>
+            <div className="text-center mb-10">
+              <h2 className="text-sm uppercase tracking-wider text-text-muted font-medium mb-3">
+                Start here
+              </h2>
             </div>
           </Reveal>
+          <div className="mb-12">
+            <OfferCards headingLevel="h2" />
+          </div>
 
           <Reveal delay={100}>
             <div className="bg-charcoal p-8 md:p-10 mb-16">
@@ -86,7 +64,7 @@ export default async function ServicesPage() {
                     It&apos;s a 30–45 min call with Roger, with 3–5 opportunities and a written summary within 24–48 hours.
                   </p>
                   <p className="text-[13px] text-white/70 leading-relaxed">
-                    Your call fee counts toward <Link href="/services/ai-teammate-launch" className="hover:underline text-white/90">AI Teammate Launch</Link> if you purchase it within 30 days.
+                    Your call fee counts toward <StrategyCallCreditNames className="hover:underline text-white/90" /> if you purchase one within 30 days.
                   </p>
                 </div>
                 <div className="flex-shrink-0 text-center md:text-left">

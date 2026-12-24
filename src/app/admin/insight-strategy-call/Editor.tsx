@@ -62,8 +62,8 @@ export default function InsightStrategyCallEditor({
           maxLength={400}
         />
         <p className="text-sm text-gray-500 mt-2">
-          Say the call fee counts toward an AI Teammate Launch. Don&apos;t name a price.
-          Founding spots stay on the AI Teammate Launch page.
+          Say the call fee counts toward Easy to Find, Quick to Answer and Simple to Run.
+          Don&apos;t name a price. Founding spots stay on each offer&apos;s own page.
         </p>
       </div>
       <div>

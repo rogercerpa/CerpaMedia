@@ -8,9 +8,41 @@ import {
   publicSeoForPath,
 } from "../seo-copy";
 
-const PRICE_FREE_PATHS = ["/", "/services", "/insights", "/contact"] as const;
+const PRICE_FREE_PATHS = [
+  "/",
+  "/services",
+  "/insights",
+  "/contact",
+  "/services/easy-to-find",
+  "/services/quick-to-answer",
+  "/services/ai-teammate-launch",
+] as const;
 
 describe("public route metadata", () => {
+  it("gives the three offer pages distinct titles without prices", () => {
+    const paths = [
+      "/services/easy-to-find",
+      "/services/quick-to-answer",
+      "/services/ai-teammate-launch",
+    ] as const;
+    const titles = paths.map((path) => publicSeoForPath(path).title);
+    expect(new Set(titles).size).toBe(paths.length);
+    expect(titles[0]).toContain("Easy to Find");
+    expect(titles[1]).toContain("Quick to Answer");
+    expect(titles[2]).toContain("Simple to Run");
+  });
+
+  it("replaces the previous unique home and launch titles", () => {
+    expect(
+      publicSeoForPath("/", { title: "CerpaMedia — Technology for Business Owners" }).title,
+    ).toBe(ROUTE_SEO["/"].title);
+    expect(
+      publicSeoForPath("/services/ai-teammate-launch", {
+        title: "AI Teammate Launch - CerpaMedia",
+      }).title,
+    ).toBe(ROUTE_SEO["/services/ai-teammate-launch"].title);
+  });
+
   it("gives the shared routes distinct titles and descriptions", () => {
     const paths = ["/", "/services", "/consult", "/insights", "/contact"] as const;
     const titles = paths.map((path) => publicSeoForPath(path).title);

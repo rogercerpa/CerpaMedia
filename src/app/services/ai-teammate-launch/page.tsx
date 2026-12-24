@@ -1,11 +1,13 @@
-import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { StrategyCallCreditNames } from "@/components/StrategyCallCreditNames";
 import { StrategyCallLink } from "@/components/StrategyCallLink";
+import { ToolsDisclosure } from "@/components/ToolsDisclosure";
 import type { Metadata } from "next";
 import { getSeoMeta } from "@/lib/seo";
 import { isSharedSeoTitle, pageSocialMetadata, ROUTE_SEO } from "@/lib/seo-copy";
 import { getLaunchOffer } from "@/lib/get-launch-offer";
 import { LAUNCH_GUARANTEE_LINE } from "@/lib/launch-copy";
+import { STRATEGY_CALL_BUTTON_LABEL } from "@/lib/insight-strategy-call";
 import {
   launchBadge,
   launchBottomHeading,
@@ -57,9 +59,15 @@ export default async function AITeammateLaunchPage() {
                   <span className="text-[11px] font-medium text-text uppercase tracking-wider">{badge}</span>
                 </div>
               ) : null}
+              <p className="text-sm uppercase tracking-wider text-text-muted font-medium mb-4">
+                Simple to Run
+              </p>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold mb-6 text-text tracking-tight leading-[1.1]">
-                Your first two AI employees working in 14 days
+                Two admin jobs off your plate in 14 days
               </h1>
+              <p className="text-[13px] text-text-muted mb-4">
+                Previously called AI Teammate Launch
+              </p>
               <p className="text-2xl md:text-3xl font-medium mb-4 text-text">
                 {launchPriceLine(offer)}
               </p>
@@ -67,7 +75,7 @@ export default async function AITeammateLaunchPage() {
                 <p className="text-[13px] text-text-muted mb-6">{spotLine}</p>
               ) : null}
               <p className="text-lg text-text-muted mb-6 max-w-2xl mx-auto leading-relaxed">
-                Best fit: owner-led teams where a few people handle the repetitive work, ready to hand that work to AI — without DIY guesswork or wasted tool subscriptions.
+                Best fit: owner-led teams where a few people handle the repetitive admin. Roger sets up the help with his AI team, you approve the work, and you own the accounts.
               </p>
               <p className="text-[15px] text-text-muted mb-12 max-w-2xl mx-auto leading-relaxed">
                 You own the tool accounts and pay vendors directly. Roger sets it up with his AI team helping: he picks the right platform, launches 2 teammates from a starter menu, and sets approval rules. {LAUNCH_GUARANTEE_LINE}
@@ -89,6 +97,9 @@ export default async function AITeammateLaunchPage() {
               <p className="text-[13px] text-text-muted mt-6">
                 After checkout, Roger emails you within 1 business day to send the intake form and schedule your setup session.
               </p>
+              <div className="mt-8 max-w-2xl mx-auto">
+                <ToolsDisclosure className="text-[15px] text-text-muted leading-relaxed" />
+              </div>
             </div>
           </Reveal>
         </div>
@@ -286,9 +297,9 @@ export default async function AITeammateLaunchPage() {
               </div>
 
               <div className="border border-border p-8 hover:border-text-muted transition-all duration-300">
-                <h3 className="text-xl font-medium mb-2 text-text">2 AI teammates running real jobs</h3>
+                <h3 className="text-xl font-medium mb-2 text-text">Two jobs running for you</h3>
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  Pick from the starter menu — inbox triage, morning brief, quote drafts, review replies, social drafts, invoice reminders, or lead intake. Configured, tested, and live by the end of setup.
+                  Pick from the starter menu — inbox triage, morning brief, quote drafts, review replies, social drafts, invoice reminders, or lead intake. Configured, tested, and live by the end of setup. AI does the work; a person checks it.
                 </p>
               </div>
 
@@ -528,10 +539,10 @@ export default async function AITeammateLaunchPage() {
                 href="/consult"
                 className="inline-block bg-white text-charcoal px-8 py-3.5 text-[15px] font-medium hover:bg-gray-100 transition-all duration-200 hover:-translate-y-0.5"
               >
-                Book the $99 Strategy Call
+                {STRATEGY_CALL_BUTTON_LABEL}
               </StrategyCallLink>
               <p className="text-sm text-white/70">
-                The $99 is credited toward this if purchased within 30 days. Questions first? <a href="mailto:cerpamedia@gmail.com" className="hover:text-white underline">cerpamedia@gmail.com</a>
+                The $99 is credited toward <StrategyCallCreditNames className="hover:text-white underline" /> if you purchase one within 30 days. Questions first? <a href="mailto:cerpamedia@gmail.com" className="hover:text-white underline">cerpamedia@gmail.com</a>
               </p>
             </div>
           </Reveal>

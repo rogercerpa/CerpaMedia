@@ -102,6 +102,9 @@ export function BookingConfirmationEmail({
         Within 24-48 hours after your call, you&apos;ll receive an email summary with 3-5 key opportunities and recommended next steps.
       </Paragraph>
       <Paragraph>
+        Your call fee counts toward Easy to Find, Quick to Answer or Simple to Run if you purchase one within 30 days of the call.
+      </Paragraph>
+      <Paragraph>
         {`If you need to reschedule or have any questions, please contact us at ${contact}.`}
       </Paragraph>
       <Paragraph>Looking forward to speaking with you!</Paragraph>

@@ -1,3 +1,5 @@
+import { creditCoversThreeOffers, STRATEGY_CALL_CREDIT_LINE } from "./offers";
+
 export const INSIGHT_STRATEGY_CALL_KEY = "insight-strategy-call";
 export const STRATEGY_CALL_HREF = "/consult";
 export const STRATEGY_CALL_BUTTON_LABEL = "Book a call";
@@ -12,8 +14,7 @@ export type InsightStrategyCallCopy = {
 
 export const DEFAULT_INSIGHT_STRATEGY_CALL: InsightStrategyCallCopy = {
   headline: "Leave with a 1-page AI teammate plan for your business",
-  creditLine:
-    "Your call fee counts toward an AI Teammate Launch if you purchase it within 30 days.",
+  creditLine: STRATEGY_CALL_CREDIT_LINE,
   buttonLabel: STRATEGY_CALL_BUTTON_LABEL,
 };
 
@@ -47,7 +48,7 @@ export function sanitizeInsightStrategyCallCopy(input: unknown): InsightStrategy
   const raw = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
   const headline = cleanText(raw.headline, 160) ?? DEFAULT_INSIGHT_STRATEGY_CALL.headline;
   let creditLine = cleanText(raw.creditLine, 400) ?? DEFAULT_INSIGHT_STRATEGY_CALL.creditLine;
-  if (!/ai teammate launch/i.test(creditLine) || !/counts toward/i.test(creditLine)) {
+  if (!creditCoversThreeOffers(creditLine)) {
     creditLine = DEFAULT_INSIGHT_STRATEGY_CALL.creditLine;
   }
   return {
@@ -81,10 +82,11 @@ export function validateInsightStrategyCallCopy(
     cleaned[label] = text;
   }
 
-  if (!/ai teammate launch/i.test(cleaned["Credit line"]) || !/counts toward/i.test(cleaned["Credit line"])) {
+  if (!creditCoversThreeOffers(cleaned["Credit line"])) {
     return {
       ok: false,
-      error: "Credit line must say the call fee counts toward an AI Teammate Launch.",
+      error:
+        "Credit line must say the call fee counts toward Easy to Find, Quick to Answer and Simple to Run.",
     };
   }
 

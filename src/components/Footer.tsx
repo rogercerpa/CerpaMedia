@@ -47,8 +47,18 @@ export default async function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/services/easy-to-find" className="text-[14px] text-gray-400 hover:text-white transition-colors">
+                  Easy to Find
+                </a>
+              </li>
+              <li>
+                <a href="/services/quick-to-answer" className="text-[14px] text-gray-400 hover:text-white transition-colors">
+                  Quick to Answer
+                </a>
+              </li>
+              <li>
                 <a href="/services/ai-teammate-launch" className="text-[14px] text-gray-400 hover:text-white transition-colors">
-                  AI Teammate Launch
+                  Simple to Run
                 </a>
               </li>
               <li>

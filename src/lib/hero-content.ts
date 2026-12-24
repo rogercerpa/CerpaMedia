@@ -1,3 +1,4 @@
+import { HOME_HEADLINE, HOME_SUPPORTING_LINE } from "./offers";
 import { presentHeroSubheadline } from "./reword-small-business";
 
 export interface HeroPair {
@@ -18,40 +19,26 @@ export interface HeroContent {
 }
 
 /**
- * Built-in hero lines, in rotation order. Pair 1 is the h1.
- *
- * The public page rotates a stored `home-hero` row only when its JSON has
- * a non-empty `pairs` list. Production still stores the older single
- * headline and has no `pairs` field. That row keeps its call-to-action
- * fields and shows these lines, with no database write on deploy.
+ * Built-in hero. One pair so rotating taglines cannot compete with the
+ * headline. Production still stores a `home-hero` row; a saved `pairs`
+ * list wins on production. Preview deployments overlay this copy so the
+ * reviewer can see it without a database write.
  */
 export const DEFAULT_HERO_PAIRS: readonly HeroPair[] = [
   {
-    headline: "From idea to working system in days, not months.",
-    subheadline:
-      "AI changed how fast real things get built. We help you and your team plan it, build it and own it, without the hype.",
-  },
-  {
-    headline: "Build more. Build better. In a fraction of the time.",
-    subheadline:
-      'Practical web apps, AI teammates and automation that move your goals from "someday" to this week.',
-  },
-  {
-    headline: "The AI era is here. Put it to work for you.",
-    subheadline:
-      "We turn your ideas into working apps and AI teammates in days, with a clear plan first, and you own the accounts and code.",
-  },
-  {
-    headline: "Prototype Monday. Production by Friday.",
-    subheadline:
-      "AI-powered builds that go from sketch to live in days, planned with you and owned by you.",
-  },
-  {
-    headline: "Reach further, faster.",
-    subheadline:
-      "AI teammates and custom apps that take the busywork so you and your team can go after bigger goals.",
+    headline: HOME_HEADLINE,
+    subheadline: HOME_SUPPORTING_LINE,
   },
 ];
+
+/** Headlines from the previous five-line rotator. Kept so tests and docs can name them. */
+export const PREVIOUS_ROTATING_HERO_HEADLINES = [
+  "From idea to working system in days, not months.",
+  "Build more. Build better. In a fraction of the time.",
+  "The AI era is here. Put it to work for you.",
+  "Prototype Monday. Production by Friday.",
+  "Reach further, faster.",
+] as const;
 
 /** Headline stored on production before the rotating list existed. */
 export const LEGACY_HERO_HEADLINE =
@@ -79,6 +66,13 @@ function isLegacyHeadline(headline: string): boolean {
     .replace(/[’‘´]/g, "'")
     .replace(/\s+/g, " ");
   return normalized === LEGACY_HERO_HEADLINE;
+}
+
+const PREVIOUS_ROTATING_HEADLINE_SET = new Set<string>(PREVIOUS_ROTATING_HERO_HEADLINES);
+
+/** True when every saved line is from the old five-line rotator. */
+export function isPreviousRotatingHero(pairs: HeroPair[]): boolean {
+  return pairs.length > 0 && pairs.every((pair) => PREVIOUS_ROTATING_HEADLINE_SET.has(pair.headline));
 }
 
 function readPair(value: unknown): HeroPair | null {
@@ -120,7 +114,9 @@ export function previousSingleHeadline(raw: unknown): string | null {
 
 export function resolveHeroContent(raw: unknown): HeroContent {
   const record = asRecord(raw);
-  const pairs = resolveHeroPairs(record.pairs) ?? cloneDefaultPairs();
+  const storedPairs = resolveHeroPairs(record.pairs);
+  const pairs =
+    storedPairs && !isPreviousRotatingHero(storedPairs) ? storedPairs : cloneDefaultPairs();
   const first = pairs[0];
 
   return {
@@ -131,5 +127,17 @@ export function resolveHeroContent(raw: unknown): HeroContent {
     primaryCtaUrl: readString(record.primaryCtaUrl),
     secondaryCtaLabel: readString(record.secondaryCtaLabel),
     secondaryCtaUrl: readString(record.secondaryCtaUrl),
+  };
+}
+
+/** Keep CMS call-to-action fields; replace the rotating lines with the proposed pair. */
+export function overlayProposedHero(hero: HeroContent): HeroContent {
+  const pairs = cloneDefaultPairs();
+  const first = pairs[0];
+  return {
+    ...hero,
+    pairs,
+    headline: first.headline,
+    subheadline: first.subheadline,
   };
 }

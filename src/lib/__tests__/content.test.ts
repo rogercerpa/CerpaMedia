@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { prisma } from '@/lib/prisma';
 import {
   getHeroContent,
@@ -6,7 +6,8 @@ import {
   getPublishedFaqs,
   getPublishedTestimonials,
 } from '@/lib/content';
-import { DEFAULT_HERO_PAIRS } from '@/lib/hero-content';
+import { DEFAULT_HERO_PAIRS, PREVIOUS_ROTATING_HERO_HEADLINES } from '@/lib/hero-content';
+import { HOME_HEADLINE } from '@/lib/offers';
 import { HOME_FAQS } from '@/lib/home-faq';
 
 vi.mock('@/lib/prisma', () => ({
@@ -26,6 +27,11 @@ vi.mock('@/lib/prisma', () => ({
 describe('Content Queries', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   describe('getHeroContent', () => {
@@ -130,6 +136,54 @@ describe('Content Queries', () => {
       expect(result.primaryCtaUrl).toBe("");
       expect(result.secondaryCtaLabel).toBe("");
       expect(result.secondaryCtaUrl).toBe("");
+    });
+
+    it('replaces the previous rotating headlines without a preview overlay', async () => {
+      vi.mocked(prisma.siteContent.findUnique).mockResolvedValue({
+        id: '1',
+        key: 'home-hero',
+        value: {
+          pairs: PREVIOUS_ROTATING_HERO_HEADLINES.map((headline) => ({
+            headline,
+            subheadline: 'Old supporting line.',
+          })),
+          primaryCtaLabel: 'Book a call',
+          primaryCtaUrl: '/consult',
+        },
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      } as any);
+
+      const result = await getHeroContent();
+
+      expect(result.headline).toBe(HOME_HEADLINE);
+      expect(result.pairs).toHaveLength(1);
+      expect(result.primaryCtaLabel).toBe('Book a call');
+    });
+
+    it('on a Vercel preview overlays the proposed hero and keeps CMS links', async () => {
+      vi.stubEnv('VERCEL_ENV', 'preview');
+      vi.mocked(prisma.siteContent.findUnique).mockResolvedValue({
+        id: '1',
+        key: 'home-hero',
+        value: {
+          pairs: [
+            { headline: 'Live CMS headline', subheadline: 'Live CMS supporting line.' },
+          ],
+          primaryCtaLabel: 'Book a call',
+          primaryCtaUrl: '/consult',
+        },
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      } as any);
+
+      const result = await getHeroContent();
+
+      expect(result.headline).toBe(DEFAULT_HERO_PAIRS[0].headline);
+      expect(result.headline).not.toBe('Live CMS headline');
+      expect(result.primaryCtaLabel).toBe('Book a call');
+      expect(result.primaryCtaUrl).toBe('/consult');
+      vi.unstubAllEnvs();
     });
   });
 

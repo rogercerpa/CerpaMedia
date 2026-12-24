@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { HeroRotator } from "@/components/HeroRotator";
 import { HomeFaq } from "@/components/HomeFaq";
+import { OfferCards } from "@/components/OfferCards";
 import { Reveal } from "@/components/Reveal";
 import { StrategyCallLink } from "@/components/StrategyCallLink";
 import { getHeroContent, getHowItWorksContent, getPublishedFaqs, getPublishedTestimonials } from "@/lib/content";
+import { HOME_OFFERS_ANNOUNCEMENT } from "@/lib/offers";
 import { publicPageMetadata } from "@/lib/seo";
 import { isInBodyStrategyCallLink, STRATEGY_CALL_BUTTON_LABEL } from "@/lib/insight-strategy-call";
 import type { Metadata } from "next";
@@ -80,12 +82,27 @@ export default async function Home() {
               ) : null}
               <div className="mt-8 pt-6 border-t border-border max-w-2xl mx-auto">
                 <p className="text-[15px] text-text-muted leading-relaxed">
-                  <strong className="text-text">New:</strong> Get two AI teammates working in 14 days. <Link href="/services/ai-teammate-launch" className="text-text hover:underline font-medium">AI Teammate Launch</Link>
+                  <Link href="/services" className="text-text hover:underline font-medium">
+                    {HOME_OFFERS_ANNOUNCEMENT}
+                  </Link>
                 </p>
               </div>
               </HeroRotator>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-bg py-16 md:py-20 border-t border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal delay={80}>
+            <div className="text-center mb-12">
+              <h2 className="text-sm uppercase tracking-wider text-text-muted font-medium mb-3">
+                Start here
+              </h2>
+            </div>
+          </Reveal>
+          <OfferCards />
         </div>
       </section>
 
@@ -321,21 +338,12 @@ export default async function Home() {
             <h2 className="text-4xl md:text-5xl font-semibold text-text mb-6 tracking-tight">
               Ready for a clear next step?
             </h2>
-            <p className="text-lg text-text-muted mb-4 leading-relaxed">
+            <p className="text-lg text-text-muted mb-6 leading-relaxed">
               Roger schedules with you, and you get a written summary within 24–48 hours of the call.
             </p>
-            <p className="text-lg text-text mb-6 leading-relaxed">Book your strategy call today.</p>
-            <div className="flex flex-col gap-4 items-center">
-              <StrategyCallLink
-                href="/consult"
-                className="inline-block bg-cta text-cta-text px-8 py-3.5 text-[15px] font-medium hover:bg-cta-hover transition-all duration-200 hover:-translate-y-0.5"
-              >
-                {STRATEGY_CALL_BUTTON_LABEL}
-              </StrategyCallLink>
-              <p className="text-sm text-text-muted">
-                Prefer email? <a href="mailto:cerpamedia@gmail.com" className="hover:text-text underline">cerpamedia@gmail.com</a> · <a href="tel:+19432487410" className="hover:text-text underline">(943) 248-7410</a>
-              </p>
-            </div>
+            <p className="text-sm text-text-muted">
+              Prefer email? <a href="mailto:cerpamedia@gmail.com" className="hover:text-text underline">cerpamedia@gmail.com</a> · <a href="tel:+19432487410" className="hover:text-text underline">(943) 248-7410</a>
+            </p>
           </Reveal>
         </div>
       </section>
