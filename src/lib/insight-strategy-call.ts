@@ -1,3 +1,4 @@
+import { LAUNCH_GUARANTEE_ARTICLE_LINE } from "./launch-copy";
 import { creditCoversThreeOffers, STRATEGY_CALL_CREDIT_LINE } from "./offers";
 
 export const INSIGHT_STRATEGY_CALL_KEY = "insight-strategy-call";
@@ -128,24 +129,82 @@ export function isInBodyStrategyCallLink(href: string | undefined, text: string)
   return consultPath(href);
 }
 
+const CALL_CTA_LABEL =
+  /^(?:book a call|book a (?:\$\s*)?(?:99 )?strategy call|\/consult\/?|pay(?:\s+at)?)$/i;
+
+/** True when an in-article consult link is a second call CTA, not a named mention. */
+export function isInArticleCallCta(href: string | undefined, text: string): boolean {
+  if (!consultPath(href)) return false;
+  const label = text.trim();
+  if (!label) return true;
+  if (label.toLowerCase() === STRATEGY_CALL_INLINE_LABEL) return true;
+  if (CALL_CTA_LABEL.test(label)) return true;
+  if (/^book\b/i.test(label)) return true;
+  if (OFFER_PRICE.test(label) && /book|pay/i.test(label)) return true;
+  return false;
+}
+
+const STALE_LAUNCH_GUARANTEE_CLAUSE =
+  /, and fix them free for 60 days after the launch session until they save you at least 3 hours a week \(measured as tasks [×x] minutes saved\)\.?/gi;
+const STALE_LAUNCH_GUARANTEE_BARE =
+  /fix them free for 60 days after the launch session until they save you at least 3 hours a week(?: \(measured as tasks [×x] minutes saved\))?\.?/gi;
+
+function demoteConsultMarkdownLink(label: string, href: string): string {
+  // Named mentions stay as words. Action CTAs are dropped; sentence-level
+  // rewrites above handle the wrappers so leftover "see services" splices
+  // cannot change the meaning.
+  if (isInArticleCallCta(href, label)) return "";
+  return label;
+}
+
+function tidyInsightBody(text: string): string {
+  return text
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .replace(/ +([.,;:])/g, "$1")
+    .replace(/ \)/g, ")")
+    .replace(/\( /g, "(")
+    .replace(/[ \t]+$/gm, "");
+}
+
 /**
  * Insights bodies stay in the database. This only changes what the article
- * template shows, so offer prices stay on the consult and Launch pages.
+ * template shows, so offer prices stay on the consult and Launch pages,
+ * in-article call CTAs do not compete with the end-of-article button, and
+ * the retired 60-day Launch guarantee is not shown to visitors.
  * Third-party prices (a vendor's own plans, a reported savings figure) stay.
  */
 export function presentInsightArticleBody(body: string): string {
-  let text = body.replace(
-    /book a \$99 Technology Strategy Call at \[([^\]]*)\]\(([^)]+)\)/gi,
-    "[book a call]($2)"
+  let text = body.replace(STALE_LAUNCH_GUARANTEE_CLAUSE, `. ${LAUNCH_GUARANTEE_ARTICLE_LINE}`);
+  text = text.replace(STALE_LAUNCH_GUARANTEE_BARE, LAUNCH_GUARANTEE_ARTICLE_LINE);
+
+  // Redundant closers: the end-of-article Book a call button stays the CTA.
+  text = text.replace(/\n?To talk it through,\s*\[[^\]]+\]\([^)]+\)\.?[ \t]*/gi, "\n");
+  text = text.replace(/\n?To talk through your setup,\s*book a \[[^\]]+\]\([^)]+\)\.?[ \t]*/gi, "\n");
+  text = text.replace(/\n?To talk through your setup,\s*book a strategy call\.?[ \t]*/gi, "\n");
+
+  // Comparison-article payment / booking asides that duplicate the end button.
+  text = text.replace(
+    /\s*Pay at \[[^\]]+\]\([^)]+\),\s*and Roger will email or call to schedule\.?/gi,
+    ""
   );
   text = text.replace(
-    /book a \[\$99 Strategy Call\]\(([^)]+)\)/gi,
-    "[book a call]($1)"
+    /,?\s*or book a call at \[[^\]]+\]\([^)]+\) and leave with the pick, the permissions, and a two-week pilot plan\.?/gi,
+    "."
   );
+
+  // Older stored booking phrases. Do not retarget them at /services: viewing
+  // the services page does not book a call or produce a pilot plan.
+  text = text.replace(
+    /book a \$99 Technology Strategy Call at \[[^\]]*\]\([^)]+\)(?: and leave with a plan)?\.?/gi,
+    ""
+  );
+  text = text.replace(/book a \[\$99 Strategy Call\]\([^)]+\)\.?/gi, "");
+
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (full, label: string, href: string) => {
-    if (!OFFER_PRICE.test(label)) return full;
-    if (consultPath(href)) return `[strategy call](${href})`;
-    return full;
+    if (!consultPath(href)) return full;
+    return demoteConsultMarkdownLink(label, href);
   });
   text = text.replace(/Technology Strategy Call \(\$99\)/g, "Technology Strategy Call");
   text = text.replace(/Strategy Call \(\$99\)/g, "Strategy Call");
@@ -153,5 +212,5 @@ export function presentInsightArticleBody(body: string): string {
     /Founding rate is \$799 for the first clients\./g,
     "Current founding details are on the [AI Teammate Launch](/services/ai-teammate-launch) page."
   );
-  return text;
+  return tidyInsightBody(text);
 }

@@ -19,11 +19,13 @@ vi.mock("next/link", () => ({
 import { InsightStrategyCallBox } from "@/components/InsightStrategyCallBox";
 import {
   DEFAULT_INSIGHT_STRATEGY_CALL,
+  isInArticleCallCta,
   isInBodyStrategyCallLink,
   presentInsightArticleBody,
   sanitizeInsightStrategyCallCopy,
   validateInsightStrategyCallCopy,
 } from "@/lib/insight-strategy-call";
+import { LAUNCH_GUARANTEE_ARTICLE_LINE } from "@/lib/launch-copy";
 
 describe("insight strategy call box", () => {
   it("renders one strategy-call button and no price or founding-spots count", () => {
@@ -105,10 +107,61 @@ describe("insight strategy call box", () => {
     );
 
     expect(body).not.toMatch(/\$99|\$799/);
-    expect(body).toContain("[strategy call](https://cerpamedia.com/consult)");
-    expect(body).toContain("[book a call](https://cerpamedia.com/consult)");
+    expect(body).toContain("A Technology Strategy Call maps the next step.");
+    expect(body).not.toMatch(/see services/i);
+    expect(body).not.toContain('](/consult)');
+    expect(body).not.toContain("](https://cerpamedia.com/consult)");
+    expect(body).not.toMatch(/book a \$99|book a call at/i);
     expect(body).toContain("[AI Teammate Launch](/services/ai-teammate-launch)");
     expect(body).toContain("Free tier plus $20/$100 plans.");
     expect(body).not.toMatch(/small business|\bSMB\b/i);
+  });
+
+  it("drops redundant in-article call invitations without inventing a services CTA", () => {
+    expect(isInArticleCallCta("/consult", "Book a call")).toBe(true);
+    expect(isInArticleCallCta("/consult", "/consult")).toBe(true);
+    expect(isInArticleCallCta("/consult", "Technology Strategy Call")).toBe(false);
+    expect(isInArticleCallCta("/services", "Book a call")).toBe(false);
+
+    const body = presentInsightArticleBody(
+      [
+        "You review the drafts and stay the only one who sends or publishes.",
+        "To talk it through, [Book a call](/consult).",
+        "Then we leave you a one-page record of what runs where.",
+        "To talk through your setup, book a [strategy call](/consult).",
+        "A [Technology Strategy Call](/consult) maps where agents beat chat for your stack and risk tolerance.",
+        "Within 24–48 hours you get a written summary with the pick, approval rules, and a two-week pilot plan. Pay at [/consult](/consult), and Roger will email or call to schedule.",
+        "Not sure which teammate fits your stack? Run a thin pilot yourself this week, or book a call at [/consult](/consult) and leave with the pick, the permissions, and a two-week pilot plan.",
+      ].join("\n")
+    );
+
+    expect(body).toContain("You review the drafts and stay the only one who sends or publishes.");
+    expect(body).not.toMatch(/To talk it through/i);
+    expect(body).toContain("Then we leave you a one-page record of what runs where.");
+    expect(body).not.toMatch(/To talk through your setup/i);
+    expect(body).toContain(
+      "A Technology Strategy Call maps where agents beat chat for your stack and risk tolerance."
+    );
+    expect(body).toContain(
+      "Within 24–48 hours you get a written summary with the pick, approval rules, and a two-week pilot plan."
+    );
+    expect(body).not.toMatch(/Pay at|email or call to schedule/i);
+    expect(body).toContain("Not sure which teammate fits your stack? Run a thin pilot yourself this week.");
+    expect(body).not.toMatch(/leave with the pick/i);
+    expect(body).not.toContain("/consult");
+    expect(body).not.toMatch(/book a call/i);
+    expect(body).not.toMatch(/see services/i);
+  });
+
+  it("replaces the retired 60-day Launch guarantee on Insights bodies", () => {
+    const body = presentInsightArticleBody(
+      "that's what our AI Teammate Launch does: we set up two AI teammates on your own accounts, with clear limits, and fix them free for 60 days after the launch session until they save you at least 3 hours a week (measured as tasks × minutes saved). Current founding details are on the [AI Teammate Launch](/services/ai-teammate-launch) page."
+    );
+
+    expect(body).toContain(LAUNCH_GUARANTEE_ARTICLE_LINE);
+    expect(body).toContain("first teammate only");
+    expect(body).toContain("we set up two AI teammates on your own accounts, with clear limits.");
+    expect(body).not.toMatch(/60 days|fix them free/i);
+    expect(body).toContain("[AI Teammate Launch](/services/ai-teammate-launch)");
   });
 });
