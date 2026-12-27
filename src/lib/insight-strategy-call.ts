@@ -1,3 +1,4 @@
+import { LAUNCH_GUARANTEE_ARTICLE_LINE } from "./launch-copy";
 import { creditCoversThreeOffers, STRATEGY_CALL_CREDIT_LINE } from "./offers";
 
 export const INSIGHT_STRATEGY_CALL_KEY = "insight-strategy-call";
@@ -5,6 +6,8 @@ export const STRATEGY_CALL_HREF = "/consult";
 export const STRATEGY_CALL_BUTTON_LABEL = "Book a call";
 export const STRATEGY_CALL_LEAD = "Book your strategy call today.";
 export const STRATEGY_CALL_INLINE_LABEL = "book a call";
+export const SERVICES_HREF = "/services";
+export const SERVICES_INLINE_LABEL = "see services";
 
 export type InsightStrategyCallCopy = {
   headline: string;
@@ -128,23 +131,69 @@ export function isInBodyStrategyCallLink(href: string | undefined, text: string)
   return consultPath(href);
 }
 
+const CALL_CTA_LABEL =
+  /^(?:book a call|book a (?:\$\s*)?(?:99 )?strategy call|\/consult\/?|pay(?:\s+at)?)$/i;
+
+/** True when an in-article consult link is a second call CTA, not a named mention. */
+export function isInArticleCallCta(href: string | undefined, text: string): boolean {
+  if (!consultPath(href)) return false;
+  const label = text.trim();
+  if (!label) return true;
+  if (label.toLowerCase() === STRATEGY_CALL_INLINE_LABEL) return true;
+  if (CALL_CTA_LABEL.test(label)) return true;
+  if (/^book\b/i.test(label)) return true;
+  if (OFFER_PRICE.test(label) && /book|pay/i.test(label)) return true;
+  return false;
+}
+
+const STALE_LAUNCH_GUARANTEE_CLAUSE =
+  /, and fix them free for 60 days after the launch session until they save you at least 3 hours a week \(measured as tasks [×x] minutes saved\)\.?/gi;
+const STALE_LAUNCH_GUARANTEE_BARE =
+  /fix them free for 60 days after the launch session until they save you at least 3 hours a week(?: \(measured as tasks [×x] minutes saved\))?\.?/gi;
+
+function demoteConsultMarkdownLink(label: string, href: string): string {
+  if (isInArticleCallCta(href, label)) {
+    return `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`;
+  }
+  return label;
+}
+
 /**
  * Insights bodies stay in the database. This only changes what the article
- * template shows, so offer prices stay on the consult and Launch pages.
+ * template shows, so offer prices stay on the consult and Launch pages,
+ * in-article call CTAs do not compete with the end-of-article button, and
+ * the retired 60-day Launch guarantee is not shown to visitors.
  * Third-party prices (a vendor's own plans, a reported savings figure) stay.
  */
 export function presentInsightArticleBody(body: string): string {
-  let text = body.replace(
+  let text = body.replace(STALE_LAUNCH_GUARANTEE_CLAUSE, `. ${LAUNCH_GUARANTEE_ARTICLE_LINE}`);
+  text = text.replace(STALE_LAUNCH_GUARANTEE_BARE, LAUNCH_GUARANTEE_ARTICLE_LINE);
+
+  text = text.replace(
     /book a \$99 Technology Strategy Call at \[([^\]]*)\]\(([^)]+)\)/gi,
-    "[book a call]($2)"
+    `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`
   );
   text = text.replace(
     /book a \[\$99 Strategy Call\]\(([^)]+)\)/gi,
-    "[book a call]($1)"
+    `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`
+  );
+  text = text.replace(
+    /Pay at \[([^\]]*)\]\(([^)]+)\)/gi,
+    (full, _label: string, href: string) =>
+      consultPath(href) ? `See [${SERVICES_HREF.replace(/^\//, "")}](${SERVICES_HREF})` : full
+  );
+  text = text.replace(
+    /book a call at \[([^\]]*)\]\(([^)]+)\)/gi,
+    (full, _label: string, href: string) =>
+      consultPath(href) ? `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})` : full
+  );
+  text = text.replace(
+    /book a \[strategy call\]\(([^)]+)\)/gi,
+    (full, href: string) =>
+      consultPath(href) ? `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})` : full
   );
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (full, label: string, href: string) => {
-    if (!OFFER_PRICE.test(label)) return full;
-    if (consultPath(href)) return `[strategy call](${href})`;
+    if (consultPath(href)) return demoteConsultMarkdownLink(label, href);
     return full;
   });
   text = text.replace(/Technology Strategy Call \(\$99\)/g, "Technology Strategy Call");

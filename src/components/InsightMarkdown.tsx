@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from "react";
 import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
-import { StrategyCallLink } from "@/components/StrategyCallLink";
 import {
   consultPath,
-  isInBodyStrategyCallLink,
+  isInArticleCallCta,
   reactNodeText,
-  STRATEGY_CALL_INLINE_LABEL,
+  SERVICES_HREF,
+  SERVICES_INLINE_LABEL,
 } from "@/lib/insight-strategy-call";
 import remarkGfmTable from "@/lib/remark-gfm-table";
 
@@ -50,22 +50,21 @@ const components: Components = {
     <li className="text-[15px] text-text-muted leading-relaxed">{children}</li>
   ),
   a: ({ href, children }) => {
+    const linkClass = "text-text underline hover:text-text-muted transition-colors";
     if (consultPath(href)) {
-      return (
-        <StrategyCallLink
-          href="/consult"
-          className="text-text underline hover:text-text-muted transition-colors"
-        >
-          {isInBodyStrategyCallLink(href, reactNodeText(children))
-            ? STRATEGY_CALL_INLINE_LABEL
-            : children}
-        </StrategyCallLink>
-      );
+      if (isInArticleCallCta(href, reactNodeText(children))) {
+        return (
+          <a href={SERVICES_HREF} className={linkClass}>
+            {SERVICES_INLINE_LABEL}
+          </a>
+        );
+      }
+      return <>{children}</>;
     }
     return (
       <a
         href={href}
-        className="text-text underline hover:text-text-muted transition-colors"
+        className={linkClass}
         target="_blank"
         rel="noopener noreferrer"
       >

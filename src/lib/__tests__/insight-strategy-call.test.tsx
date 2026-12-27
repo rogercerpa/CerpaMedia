@@ -19,11 +19,13 @@ vi.mock("next/link", () => ({
 import { InsightStrategyCallBox } from "@/components/InsightStrategyCallBox";
 import {
   DEFAULT_INSIGHT_STRATEGY_CALL,
+  isInArticleCallCta,
   isInBodyStrategyCallLink,
   presentInsightArticleBody,
   sanitizeInsightStrategyCallCopy,
   validateInsightStrategyCallCopy,
 } from "@/lib/insight-strategy-call";
+import { LAUNCH_GUARANTEE_ARTICLE_LINE } from "@/lib/launch-copy";
 
 describe("insight strategy call box", () => {
   it("renders one strategy-call button and no price or founding-spots count", () => {
@@ -105,10 +107,49 @@ describe("insight strategy call box", () => {
     );
 
     expect(body).not.toMatch(/\$99|\$799/);
-    expect(body).toContain("[strategy call](https://cerpamedia.com/consult)");
-    expect(body).toContain("[book a call](https://cerpamedia.com/consult)");
+    expect(body).toContain("A Technology Strategy Call maps the next step.");
+    expect(body).toContain("[see services](/services)");
+    expect(body).not.toContain('](/consult)');
+    expect(body).not.toContain("](https://cerpamedia.com/consult)");
     expect(body).toContain("[AI Teammate Launch](/services/ai-teammate-launch)");
     expect(body).toContain("Free tier plus $20/$100 plans.");
     expect(body).not.toMatch(/small business|\bSMB\b/i);
+  });
+
+  it("turns in-article Book a call consult links into services links", () => {
+    expect(isInArticleCallCta("/consult", "Book a call")).toBe(true);
+    expect(isInArticleCallCta("/consult", "/consult")).toBe(true);
+    expect(isInArticleCallCta("/consult", "Technology Strategy Call")).toBe(false);
+    expect(isInArticleCallCta("/services", "Book a call")).toBe(false);
+
+    const body = presentInsightArticleBody(
+      [
+        "To talk it through, [Book a call](/consult).",
+        "To talk through your setup, book a [strategy call](/consult).",
+        "A [Technology Strategy Call](/consult) maps where agents beat chat.",
+        "Pay at [/consult](/consult), and Roger will email or call to schedule.",
+        "or book a call at [/consult](/consult) and leave with the pick.",
+      ].join("\n")
+    );
+
+    expect(body).toContain("To talk it through, [see services](/services).");
+    expect(body).toContain("To talk through your setup, [see services](/services).");
+    expect(body).toContain("A Technology Strategy Call maps where agents beat chat.");
+    expect(body).toContain("See [services](/services), and Roger will email or call to schedule.");
+    expect(body).toContain("or [see services](/services) and leave with the pick.");
+    expect(body).not.toContain("/consult");
+    expect(body).not.toMatch(/book a call/i);
+  });
+
+  it("replaces the retired 60-day Launch guarantee on Insights bodies", () => {
+    const body = presentInsightArticleBody(
+      "that's what our AI Teammate Launch does: we set up two AI teammates on your own accounts, with clear limits, and fix them free for 60 days after the launch session until they save you at least 3 hours a week (measured as tasks × minutes saved). Current founding details are on the [AI Teammate Launch](/services/ai-teammate-launch) page."
+    );
+
+    expect(body).toContain(LAUNCH_GUARANTEE_ARTICLE_LINE);
+    expect(body).toContain("first teammate only");
+    expect(body).toContain("we set up two AI teammates on your own accounts, with clear limits.");
+    expect(body).not.toMatch(/60 days|fix them free/i);
+    expect(body).toContain("[AI Teammate Launch](/services/ai-teammate-launch)");
   });
 });

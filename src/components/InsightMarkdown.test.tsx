@@ -160,6 +160,8 @@ describe("Insight markdown existing syntax", () => {
         "",
         "See [Book a $99 strategy call](/consult) and the [Launch](/services/ai-teammate-launch) page.",
         "",
+        "A leftover [Technology Strategy Call](/consult) stays as words.",
+        "",
       ].join("\n")
     );
 
@@ -201,9 +203,11 @@ describe("Insight markdown existing syntax", () => {
     expect(html).toContain(
       '<code class="bg-bg-subtle px-1.5 py-0.5 text-sm text-text font-mono">inline code</code>'
     );
-    expect(html).toContain('href="/consult"');
-    expect(html).toContain(">book a call</a>");
-    expect(html).toContain('data-strategy-call="99"');
+    expect(html).not.toContain('href="/consult"');
+    expect(html).not.toContain('data-strategy-call="99"');
+    expect(html).toContain('href="/services"');
+    expect(html).toContain(">see services</a>");
+    expect(html).toContain("A leftover Technology Strategy Call stays as words.");
     expect(html).toContain('href="/services/ai-teammate-launch"');
     expect(html).toContain(">Launch</a>");
     expect(html).not.toContain("<table");

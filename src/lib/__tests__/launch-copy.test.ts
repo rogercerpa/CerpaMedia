@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  LAUNCH_GUARANTEE_ARTICLE_LINE,
   LAUNCH_GUARANTEE_LINE,
   LAUNCH_SERVICE_CARD_SETUP,
   publicLaunchServiceDescription,
@@ -9,6 +10,15 @@ describe("LAUNCH_GUARANTEE_LINE", () => {
   it("is Option B verbatim", () => {
     expect(LAUNCH_GUARANTEE_LINE).toBe(
       "If your day-14 scorecard shows your first teammate saving you under 3 hours a week on its agreed job, Roger fixes it free through day 30: up to 3 fix sessions of up to 1 hour each. No refunds.",
+    );
+  });
+
+  it("adds a first-teammate-only clause for article summaries", () => {
+    expect(LAUNCH_GUARANTEE_ARTICLE_LINE).toBe(
+      "If your day-14 scorecard shows your first teammate saving you under 3 hours a week on its agreed job, Roger fixes it free through day 30: up to 3 fix sessions of up to 1 hour each. That guarantee applies to the first teammate only. No refunds.",
+    );
+    expect(LAUNCH_GUARANTEE_ARTICLE_LINE.startsWith(LAUNCH_GUARANTEE_LINE.replace(" No refunds.", ""))).toBe(
+      true,
     );
   });
 });

@@ -231,7 +231,11 @@ export default async function Home() {
                   <strong className="text-text">Outcome:</strong> fewer manual loops, fewer mistakes, and you're not the bottleneck.
                 </p>
                 <p className="text-[15px] text-text leading-relaxed">
-                  Want it set up right? We&apos;ll map your process, build the flows, and hand you the keys — <StrategyCallLink href="/consult" className="underline hover:text-text-muted">book a call</StrategyCallLink>.
+                  Want it set up right? We&apos;ll map your process, build the flows, and hand you the keys —{" "}
+                  <Link href="/services/ai-teammate-launch" className="underline hover:text-text-muted">
+                    Simple to Run
+                  </Link>
+                  .
                 </p>
               </div>
 
@@ -244,7 +248,11 @@ export default async function Home() {
                   <strong className="text-text">Outcome:</strong> new hires onboard faster, answers live in one place, and you're not re-explaining the same process every week.
                 </p>
                 <p className="text-[15px] text-text leading-relaxed">
-                  Or let us structure it for you — from templates to integrations. <StrategyCallLink href="/consult" className="underline hover:text-text-muted">book a call</StrategyCallLink>.
+                  Or let us structure it for you — from templates to integrations.{" "}
+                  <Link href="/services" className="underline hover:text-text-muted">
+                    See services
+                  </Link>
+                  .
                 </p>
               </div>
 
@@ -272,7 +280,11 @@ export default async function Home() {
           <Reveal delay={300}>
             <div className="text-center">
               <p className="text-[15px] text-text-muted mb-6 max-w-2xl mx-auto leading-relaxed">
-                Want buyer&apos;s guidance on what to pick? Check Insights for landscape comparisons. Ready to implement? <StrategyCallLink href="/consult" className="underline hover:text-text-muted">book a call</StrategyCallLink> and we&apos;ll map your next step.
+                Want buyer&apos;s guidance on what to pick? Check Insights for landscape comparisons. Ready to implement?{" "}
+                <Link href="/services" className="underline hover:text-text-muted">
+                  See services
+                </Link>{" "}
+                and we&apos;ll map your next step.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Link
