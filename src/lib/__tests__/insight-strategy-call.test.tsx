@@ -108,15 +108,16 @@ describe("insight strategy call box", () => {
 
     expect(body).not.toMatch(/\$99|\$799/);
     expect(body).toContain("A Technology Strategy Call maps the next step.");
-    expect(body).toContain("[see services](/services)");
+    expect(body).not.toMatch(/see services/i);
     expect(body).not.toContain('](/consult)');
     expect(body).not.toContain("](https://cerpamedia.com/consult)");
+    expect(body).not.toMatch(/book a \$99|book a call at/i);
     expect(body).toContain("[AI Teammate Launch](/services/ai-teammate-launch)");
     expect(body).toContain("Free tier plus $20/$100 plans.");
     expect(body).not.toMatch(/small business|\bSMB\b/i);
   });
 
-  it("turns in-article Book a call consult links into services links", () => {
+  it("drops redundant in-article call invitations without inventing a services CTA", () => {
     expect(isInArticleCallCta("/consult", "Book a call")).toBe(true);
     expect(isInArticleCallCta("/consult", "/consult")).toBe(true);
     expect(isInArticleCallCta("/consult", "Technology Strategy Call")).toBe(false);
@@ -124,21 +125,32 @@ describe("insight strategy call box", () => {
 
     const body = presentInsightArticleBody(
       [
+        "You review the drafts and stay the only one who sends or publishes.",
         "To talk it through, [Book a call](/consult).",
+        "Then we leave you a one-page record of what runs where.",
         "To talk through your setup, book a [strategy call](/consult).",
-        "A [Technology Strategy Call](/consult) maps where agents beat chat.",
-        "Pay at [/consult](/consult), and Roger will email or call to schedule.",
-        "or book a call at [/consult](/consult) and leave with the pick.",
+        "A [Technology Strategy Call](/consult) maps where agents beat chat for your stack and risk tolerance.",
+        "Within 24–48 hours you get a written summary with the pick, approval rules, and a two-week pilot plan. Pay at [/consult](/consult), and Roger will email or call to schedule.",
+        "Not sure which teammate fits your stack? Run a thin pilot yourself this week, or book a call at [/consult](/consult) and leave with the pick, the permissions, and a two-week pilot plan.",
       ].join("\n")
     );
 
-    expect(body).toContain("To talk it through, [see services](/services).");
-    expect(body).toContain("To talk through your setup, [see services](/services).");
-    expect(body).toContain("A Technology Strategy Call maps where agents beat chat.");
-    expect(body).toContain("See [services](/services), and Roger will email or call to schedule.");
-    expect(body).toContain("or [see services](/services) and leave with the pick.");
+    expect(body).toContain("You review the drafts and stay the only one who sends or publishes.");
+    expect(body).not.toMatch(/To talk it through/i);
+    expect(body).toContain("Then we leave you a one-page record of what runs where.");
+    expect(body).not.toMatch(/To talk through your setup/i);
+    expect(body).toContain(
+      "A Technology Strategy Call maps where agents beat chat for your stack and risk tolerance."
+    );
+    expect(body).toContain(
+      "Within 24–48 hours you get a written summary with the pick, approval rules, and a two-week pilot plan."
+    );
+    expect(body).not.toMatch(/Pay at|email or call to schedule/i);
+    expect(body).toContain("Not sure which teammate fits your stack? Run a thin pilot yourself this week.");
+    expect(body).not.toMatch(/leave with the pick/i);
     expect(body).not.toContain("/consult");
     expect(body).not.toMatch(/book a call/i);
+    expect(body).not.toMatch(/see services/i);
   });
 
   it("replaces the retired 60-day Launch guarantee on Insights bodies", () => {

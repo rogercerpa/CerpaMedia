@@ -6,8 +6,6 @@ export const STRATEGY_CALL_HREF = "/consult";
 export const STRATEGY_CALL_BUTTON_LABEL = "Book a call";
 export const STRATEGY_CALL_LEAD = "Book your strategy call today.";
 export const STRATEGY_CALL_INLINE_LABEL = "book a call";
-export const SERVICES_HREF = "/services";
-export const SERVICES_INLINE_LABEL = "see services";
 
 export type InsightStrategyCallCopy = {
   headline: string;
@@ -152,10 +150,22 @@ const STALE_LAUNCH_GUARANTEE_BARE =
   /fix them free for 60 days after the launch session until they save you at least 3 hours a week(?: \(measured as tasks [×x] minutes saved\))?\.?/gi;
 
 function demoteConsultMarkdownLink(label: string, href: string): string {
-  if (isInArticleCallCta(href, label)) {
-    return `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`;
-  }
+  // Named mentions stay as words. Action CTAs are dropped; sentence-level
+  // rewrites above handle the wrappers so leftover "see services" splices
+  // cannot change the meaning.
+  if (isInArticleCallCta(href, label)) return "";
   return label;
+}
+
+function tidyInsightBody(text: string): string {
+  return text
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .replace(/ +([.,;:])/g, "$1")
+    .replace(/ \)/g, ")")
+    .replace(/\( /g, "(")
+    .replace(/[ \t]+$/gm, "");
 }
 
 /**
@@ -169,32 +179,32 @@ export function presentInsightArticleBody(body: string): string {
   let text = body.replace(STALE_LAUNCH_GUARANTEE_CLAUSE, `. ${LAUNCH_GUARANTEE_ARTICLE_LINE}`);
   text = text.replace(STALE_LAUNCH_GUARANTEE_BARE, LAUNCH_GUARANTEE_ARTICLE_LINE);
 
+  // Redundant closers: the end-of-article Book a call button stays the CTA.
+  text = text.replace(/\n?To talk it through,\s*\[[^\]]+\]\([^)]+\)\.?[ \t]*/gi, "\n");
+  text = text.replace(/\n?To talk through your setup,\s*book a \[[^\]]+\]\([^)]+\)\.?[ \t]*/gi, "\n");
+  text = text.replace(/\n?To talk through your setup,\s*book a strategy call\.?[ \t]*/gi, "\n");
+
+  // Comparison-article payment / booking asides that duplicate the end button.
   text = text.replace(
-    /book a \$99 Technology Strategy Call at \[([^\]]*)\]\(([^)]+)\)/gi,
-    `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`
+    /\s*Pay at \[[^\]]+\]\([^)]+\),\s*and Roger will email or call to schedule\.?/gi,
+    ""
   );
   text = text.replace(
-    /book a \[\$99 Strategy Call\]\(([^)]+)\)/gi,
-    `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})`
+    /,?\s*or book a call at \[[^\]]+\]\([^)]+\) and leave with the pick, the permissions, and a two-week pilot plan\.?/gi,
+    "."
   );
+
+  // Older stored booking phrases. Do not retarget them at /services: viewing
+  // the services page does not book a call or produce a pilot plan.
   text = text.replace(
-    /Pay at \[([^\]]*)\]\(([^)]+)\)/gi,
-    (full, _label: string, href: string) =>
-      consultPath(href) ? `See [${SERVICES_HREF.replace(/^\//, "")}](${SERVICES_HREF})` : full
+    /book a \$99 Technology Strategy Call at \[[^\]]*\]\([^)]+\)(?: and leave with a plan)?\.?/gi,
+    ""
   );
-  text = text.replace(
-    /book a call at \[([^\]]*)\]\(([^)]+)\)/gi,
-    (full, _label: string, href: string) =>
-      consultPath(href) ? `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})` : full
-  );
-  text = text.replace(
-    /book a \[strategy call\]\(([^)]+)\)/gi,
-    (full, href: string) =>
-      consultPath(href) ? `[${SERVICES_INLINE_LABEL}](${SERVICES_HREF})` : full
-  );
+  text = text.replace(/book a \[\$99 Strategy Call\]\([^)]+\)\.?/gi, "");
+
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (full, label: string, href: string) => {
-    if (consultPath(href)) return demoteConsultMarkdownLink(label, href);
-    return full;
+    if (!consultPath(href)) return full;
+    return demoteConsultMarkdownLink(label, href);
   });
   text = text.replace(/Technology Strategy Call \(\$99\)/g, "Technology Strategy Call");
   text = text.replace(/Strategy Call \(\$99\)/g, "Strategy Call");
@@ -202,5 +212,5 @@ export function presentInsightArticleBody(body: string): string {
     /Founding rate is \$799 for the first clients\./g,
     "Current founding details are on the [AI Teammate Launch](/services/ai-teammate-launch) page."
   );
-  return text;
+  return tidyInsightBody(text);
 }

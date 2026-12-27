@@ -4,8 +4,6 @@ import {
   consultPath,
   isInArticleCallCta,
   reactNodeText,
-  SERVICES_HREF,
-  SERVICES_INLINE_LABEL,
 } from "@/lib/insight-strategy-call";
 import remarkGfmTable from "@/lib/remark-gfm-table";
 
@@ -53,11 +51,7 @@ const components: Components = {
     const linkClass = "text-text underline hover:text-text-muted transition-colors";
     if (consultPath(href)) {
       if (isInArticleCallCta(href, reactNodeText(children))) {
-        return (
-          <a href={SERVICES_HREF} className={linkClass}>
-            {SERVICES_INLINE_LABEL}
-          </a>
-        );
+        return null;
       }
       return <>{children}</>;
     }

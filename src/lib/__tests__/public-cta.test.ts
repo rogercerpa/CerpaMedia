@@ -14,10 +14,12 @@ describe("public call CTAs", () => {
     expect(homepage).toContain("STRATEGY_CALL_BUTTON_LABEL");
     expect(homepage).toContain('heroCta');
     expect(homepage).not.toMatch(/>book a call</);
-    expect(homepage).toContain('href="/services/ai-teammate-launch"');
-    expect(homepage).toContain("Simple to Run");
+    expect(homepage).toContain("hand you the keys.");
+    expect(homepage).not.toMatch(/hand you the keys —/);
+    expect(homepage).toContain("from templates to integrations.");
     expect(homepage).toContain('href="/services"');
-    expect(homepage).toContain("See services");
+    expect(homepage).toContain("Start on the");
+    expect(homepage).not.toMatch(/See services and we/i);
   });
 
   it("does not put a Book a call button in the header", () => {
