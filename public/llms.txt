@@ -1,0 +1,37 @@
+# CerpaMedia
+
+> CerpaMedia (CerpaMedia LLC, Woodstock, GA) provides practical technology, web applications, and AI automation services for owner-led and growing businesses. Clients keep ownership of their own domains, hosting, code, and tool accounts, and nothing is sent, spent, or published without owner approval.
+
+CerpaMedia helps business owners reduce manual desk work and fix operational friction through done-for-you setups, custom web and mobile applications, practical AI integration, and free weekly Insights articles with concrete checks owners can run themselves.
+
+## Core Pages
+
+- [Home](https://cerpamedia.com/): Overview of CerpaMedia's approach, done-for-you setups, how we work, and practical tools.
+- [Services](https://cerpamedia.com/services): Full overview of current setups plus custom web development, web applications, mobile apps, AI system integration, and AI consulting.
+- [Insights](https://cerpamedia.com/insights): Practical articles on AI and business technology news with concrete steps and checks for owner-led businesses.
+- [Contact](https://cerpamedia.com/contact): Inquiry form and direct contact details (cerpamedia@gmail.com).
+
+## Current Setups & Consultation
+
+- [Easy to Find](https://cerpamedia.com/services/easy-to-find): Done-for-you Google Business Profile cleanup, a phone-friendly request-a-time page, drafted review replies for owner approval, and a monthly accuracy checklist.
+- [Quick to Answer](https://cerpamedia.com/services/quick-to-answer): Done-for-you lead intake sorting, quote drafts, and quote follow-up drafts, with every message held for owner approval.
+- [Simple to Run](https://cerpamedia.com/services/ai-teammate-launch): Done-for-you setup of two starter admin workflows (inbox, invoices, and paperwork) on accounts the business owns, with owner approval rules.
+- [Technology Strategy Call](https://cerpamedia.com/consult): A one-on-one video working session with Roger Cerpa to map bottlenecks, 3 to 5 practical opportunities, and a written summary with a recommended next step.
+
+## Recent Insights
+
+- [OpenAI launched ChatGPT for Marketing: 25-minute campaign brief test](https://cerpamedia.com/insights/openai-launched-chatgpt-for-marketing-heres-a-25-minute-test-that-turns-customer-feedback-into-a-campaign-brief-you-can-check): Turning customer feedback into a campaign brief you can review.
+- [Gemini's new Business plugin: a 20-minute competitor check](https://cerpamedia.com/insights/geminis-new-business-plugin-a-20-minute-competitor-check): Using Gemini's Business plugin to compare prices and reviews.
+- [OpenAI brought Dots to ChatGPT Plus](https://cerpamedia.com/insights/chatgpt-plus-dots-sign-in-check): How to test Dots while keeping sign-ins and sending under owner review.
+- [Google Workspace AI agent access check](https://cerpamedia.com/insights/google-workspace-ai-agent-access-check): Reviewing AI agent access in Gmail and Drive and turning on confirmations.
+
+## Policies
+
+- [Privacy Policy](https://cerpamedia.com/privacy): How CerpaMedia LLC collects and uses site, form, and booking information.
+- [Terms of Service](https://cerpamedia.com/terms): Terms covering use of cerpamedia.com and booking a Technology Strategy Call.
+- [Strategy Call Policy](https://cerpamedia.com/strategy-call-policy): Scheduling, rescheduling, and cancellation terms for the Technology Strategy Call.
+
+## Optional
+
+- [Sitemap](https://cerpamedia.com/sitemap.xml): Complete list of public pages and published Insights posts.
+- [Robots](https://cerpamedia.com/robots.txt): Crawler instructions for cerpamedia.com.
